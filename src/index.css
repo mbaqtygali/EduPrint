@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: #4a5d4e;
+  --color-accent: #8e9d82;
+  --color-bg-main: #f9f8f6;
+  --color-bg-sidebar: #f1efea;
+  --color-border-main: #e2dfd8;
+  --color-text-main: #2d2926;
+  --color-text-muted: #6b665e;
+  --color-text-light: #8c877e;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-bg-main text-text-main;
+  }
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+  body {
+    background: white !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area, .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .no-print, .no-print * {
+    display: none !important;
+  }
+  .print-clean {
+    border: none !important;
+    background: none !important;
+    outline: none !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400;
+}
